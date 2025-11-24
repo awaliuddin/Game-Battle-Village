@@ -60,11 +60,71 @@
         </div>
 
         <canvas id="gameCanvas"></canvas>
+
+        <!-- Loading Screen -->
+        <div id="loading-screen" class="hidden">
+            <div class="loader"></div>
+            <p style="color: white; margin-top: 20px; font-size: 18px;">Loading...</p>
+        </div>
+
+        <!-- UI Overlay -->
         <div id="ui-overlay">
             <div id="player-health"></div>
             <div id="warlord-health"></div>
             <div id="score">Score: 0</div>
             <div id="player-info"></div>
+        </div>
+
+        <!-- Wave and Combo Display -->
+        <div id="wave-display" style="position: fixed; top: 20px; left: 50%; transform: translateX(-50%); color: white; font-weight: 700; font-size: 24px; text-shadow: 0 4px 6px rgba(0,0,0,0.3); background: linear-gradient(135deg, rgba(255, 215, 0, 0.3), rgba(255, 165, 0, 0.3)); backdrop-filter: blur(15px); padding: 12px 24px; border-radius: 50px; border: 2px solid rgba(255, 215, 0, 0.5); z-index: 10; pointer-events: none;">
+            Wave: 1
+        </div>
+
+        <div id="combo-display" style="position: fixed; top: 50%; left: 50%; transform: translate(-50%, -50%); font-size: 48px; font-weight: 800; color: #FFD700; text-shadow: 0 0 20px rgba(255, 215, 0, 0.8); opacity: 0; pointer-events: none; z-index: 999; display: none;">
+        </div>
+
+        <!-- Active Power-ups Display -->
+        <div id="active-powerups" style="position: fixed; bottom: 20px; left: 20px; z-index: 10; display: flex; flex-direction: column; gap: 10px; pointer-events: none;"></div>
+
+        <!-- Pause Menu -->
+        <div id="pause-menu">
+            <h2 style="color: #FFD700; font-size: 32px; margin-bottom: 20px;">Paused</h2>
+            <button class="splash-button" onclick="game.resumeGame()" style="margin: 10px;">Resume</button>
+            <button class="splash-button" onclick="game.showSettings()" style="margin: 10px; background: linear-gradient(135deg, #4A90E2, #357ABD);">Settings</button>
+            <button class="splash-button" onclick="game.quitToMenu()" style="margin: 10px; background: linear-gradient(135deg, #FF6B6B, #C44569);">Quit to Menu</button>
+        </div>
+
+        <!-- Settings Panel -->
+        <div id="settings-panel" class="modal">
+            <div class="modal-content">
+                <h2>Settings</h2>
+                <div style="text-align: left; margin: 20px 0;">
+                    <label style="color: white; display: block; margin: 15px 0;">
+                        <span style="display: inline-block; width: 150px;">Music Volume:</span>
+                        <input type="range" min="0" max="100" value="70" id="music-volume" style="width: 150px;">
+                    </label>
+                    <label style="color: white; display: block; margin: 15px 0;">
+                        <span style="display: inline-block; width: 150px;">SFX Volume:</span>
+                        <input type="range" min="0" max="100" value="80" id="sfx-volume" style="width: 150px;">
+                    </label>
+                    <label style="color: white; display: block; margin: 15px 0;">
+                        <input type="checkbox" id="particles-enabled" checked>
+                        <span>Enable Particles</span>
+                    </label>
+                    <label style="color: white; display: block; margin: 15px 0;">
+                        <input type="checkbox" id="screen-shake" checked>
+                        <span>Enable Screen Shake</span>
+                    </label>
+                </div>
+                <button class="auth-button" onclick="game.closeSettings()">Close</button>
+            </div>
+        </div>
+
+        <!-- Achievement Notification -->
+        <div id="achievement-notification" style="position: fixed; top: -200px; right: 20px; background: linear-gradient(135deg, rgba(26, 26, 46, 0.95), rgba(44, 62, 80, 0.95)); backdrop-filter: blur(20px); padding: 20px; border-radius: 15px; border: 2px solid rgba(255, 215, 0, 0.5); color: white; z-index: 2000; transition: top 0.5s cubic-bezier(0.4, 0, 0.2, 1); min-width: 300px; box-shadow: 0 10px 30px rgba(0,0,0,0.5);">
+            <div style="font-size: 14px; color: #FFD700; font-weight: 600; margin-bottom: 5px;">Achievement Unlocked!</div>
+            <div id="achievement-name" style="font-size: 20px; font-weight: 700; margin-bottom: 5px;"></div>
+            <div id="achievement-desc" style="font-size: 14px; opacity: 0.8;"></div>
         </div>
         <div id="high-scores-toggle" onclick="toggleHighScores()">
             <svg viewBox="0 0 24 24">
@@ -84,6 +144,10 @@
 
     <script src="https://cdnjs.cloudflare.com/ajax/libs/tone/14.8.49/Tone.js"></script>
     <script src="{{ url_for('static', filename='js/sprites.js') }}"></script>
+    <script src="{{ url_for('static', filename='js/particles.js') }}"></script>
+    <script src="{{ url_for('static', filename='js/animations.js') }}"></script>
+    <script src="{{ url_for('static', filename='js/powerups.js') }}"></script>
+    <script src="{{ url_for('static', filename='js/enemies.js') }}"></script>
     <script src="{{ url_for('static', filename='js/audio.js') }}"></script>
     <script src="{{ url_for('static', filename='js/auth.js') }}"></script>
     <script src="{{ url_for('static', filename='js/game.js') }}"></script>
